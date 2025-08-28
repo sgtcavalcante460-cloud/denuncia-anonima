@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Denúncia Anônima</title>
+</head>
+<body>
+    <h2>Denúncia Anônima</h2>
+    <form id="denunciaForm">
+        <label>Tipo de Denúncia:</label>
+        <select id="tipo" required>
+            <option value="">Selecione</option>
+            <option value="Tráfico de Drogas">Tráfico de Drogas</option>
+            <option value="Porte Ilegal de Arma">Porte Ilegal de Arma</option>
+            <option value="Ameaça / Intimidação">Ameaça / Intimidação</option>
+            <option value="Violência / Crime">Violência / Crime</option>
+            <option value="Outro">Outro</option>
+        </select>
+
+        <label>Local (Rua, Bairro, Cidade):</label>
+        <input type="text" id="local" required>
+
+        <label>Urgência:</label>
+        <select id="urgencia" required>
+            <option value="">Selecione</option>
+            <option value="Alta">Alta</option>
+            <option value="Média">Média</option>
+            <option value="Baixa">Baixa</option>
+        </select>
+
+        <label>Descrição:</label>
+        <textarea id="descricao" rows="4" required></textarea>
+
+        <button type="submit">Enviar via WhatsApp</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('denunciaForm');
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const tipo = document.getElementById('tipo').value;
+            const local = document.getElementById('local').value;
+            const urgencia = document.getElementById('urgencia').value;
+            const descricao = document.getElementById('descricao').value;
+
+            const numeroWhatsApp = "558598888888"; // Coloque seu número com DDD e código do país
+            const mensagem = `*Denúncia Anônima*\nTipo: ${tipo}\nLocal: ${local}\nUrgência: ${urgencia}\nDescrição: ${descricao}`;
+
+            const url = `https://api.whatsapp.com/send?phone=${numeroWhatsApp}&text=${encodeURIComponent(mensagem)}`;
+
+            window.open(url, "_blank");
+        });
+    </script>
+</body>
+</html>
